@@ -194,6 +194,7 @@ const int ScrambleBall4Chimes = 70;
 const int ScrambleBall5Chimes = 71;
 const int ScrambleBall6Chimes = 72;
 const int ShoottheSpinner = 73;
+const int GameOverMusic = 74;
 
 
 // MachineState
@@ -3067,6 +3068,7 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
   } else {
     returnState = MACHINE_STATE_ATTRACT;
     // Play game over music here
+    Command = GameOverMusic;
   }
 
   byte switchHit;
