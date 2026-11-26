@@ -3066,6 +3066,7 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
 //    returnState = MACHINE_STATE_GAME_OVER;    
   } else {
     returnState = MACHINE_STATE_ATTRACT;
+    // Play game over music here
   }
 
   byte switchHit;
@@ -3167,18 +3168,43 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
           }
           break;
         case SW_6_14_BALL:
+
+          // CFTBL - Light the kicker lane
+          if (!SpinnerKickerLit) {
+            SpinnerKickerLit = true;
+            // Kicker/Spinner could be in a flashing event so remove 
+            ClearFlashingLampQueueEntry(LA_SPINNER);
+            RPU_SetLampState(LA_SPINNER, 1);
+            KickerReady = true;  // KickerReady always true when SpinnerKickerLit
+            KickerUsed = false;
+            KickerOffTime = 0;
+          }
+
           if (BallFirstSwitchHitTime == 0) BallFirstSwitchHitTime = CurrentTime;
           if (!CaptureBall(6)) {  // If ball already captured, CaptureBall is false
             Hundred_Pts_Stack += 5;
           }
           break;
         case SW_5_13_BALL:
+
           if (BallFirstSwitchHitTime == 0) BallFirstSwitchHitTime = CurrentTime;
           if (!CaptureBall(5)) {  // If ball already captured, CaptureBall is false
             Hundred_Pts_Stack += 5;
           }
           break;
         case SW_4_12_BALL:
+
+          // CFTBL - Light the kicker lane
+          if (!SpinnerKickerLit && CaptureBall(4)) {
+            SpinnerKickerLit = true;
+            // Kicker/Spinner could be in a flashing event so remove 
+            ClearFlashingLampQueueEntry(LA_SPINNER);
+            RPU_SetLampState(LA_SPINNER, 1);
+            KickerReady = true;  // KickerReady always true when SpinnerKickerLit
+            KickerUsed = false;
+            KickerOffTime = 0;
+          }
+
           if (BallFirstSwitchHitTime == 0) BallFirstSwitchHitTime = CurrentTime;
           if (!CaptureBall(4)) {  // If ball already captured, CaptureBall is false
             Hundred_Pts_Stack += 5;
@@ -3191,6 +3217,18 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
 
           break;
         case SW_3_11_BALL: // Balls[]
+
+          // CFTBL - Light the kicker lane
+          if (!SpinnerKickerLit && CaptureBall(3)) {
+            SpinnerKickerLit = true;
+            // Kicker/Spinner could be in a flashing event so remove 
+            ClearFlashingLampQueueEntry(LA_SPINNER);
+            RPU_SetLampState(LA_SPINNER, 1);
+            KickerReady = true;  // KickerReady always true when SpinnerKickerLit
+            KickerUsed = false;
+            KickerOffTime = 0;
+          }
+
           if (BallFirstSwitchHitTime == 0) BallFirstSwitchHitTime = CurrentTime;
           if (!CaptureBall(3) || (GameMode[CurrentPlayer] == 2)) {  // If ball already captured, CaptureBall is false
             if (ArrowsLit[CurrentPlayer] && RightArrow) {
@@ -3218,6 +3256,18 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
 
           break;
         case SW_2_10_BALL: // Balls[]
+
+          // CFTBL - Light the kicker lane
+          if (!SpinnerKickerLit && CaptureBall(2)) {
+            SpinnerKickerLit = true;
+            // Kicker/Spinner could be in a flashing event so remove 
+            ClearFlashingLampQueueEntry(LA_SPINNER);
+            RPU_SetLampState(LA_SPINNER, 1);
+            KickerReady = true;  // KickerReady always true when SpinnerKickerLit
+            KickerUsed = false;
+            KickerOffTime = 0;
+          }
+
           if (BallFirstSwitchHitTime == 0) BallFirstSwitchHitTime = CurrentTime;
           if (!CaptureBall(2) || (GameMode[CurrentPlayer] == 2)) {  // If ball already captured, CaptureBall is false
             if (ArrowsLit[CurrentPlayer] && !RightArrow) {
@@ -3245,6 +3295,18 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
 
           break;
         case SW_1_9_BALL: // Balls[]
+          
+          // CFTBL - Light the kicker lane
+          if (!SpinnerKickerLit && CaptureBall(1)) {
+            SpinnerKickerLit = true;
+            // Kicker/Spinner could be in a flashing event so remove 
+            ClearFlashingLampQueueEntry(LA_SPINNER);
+            RPU_SetLampState(LA_SPINNER, 1);
+            KickerReady = true;  // KickerReady always true when SpinnerKickerLit
+            KickerUsed = false;
+            KickerOffTime = 0;
+          }
+          
           if (BallFirstSwitchHitTime == 0) BallFirstSwitchHitTime = CurrentTime;
           if (!CaptureBall(1)) {  // If ball already captured, CaptureBall is false
             Hundred_Pts_Stack += 5;
